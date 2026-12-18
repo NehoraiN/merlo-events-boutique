@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרלו בוטיק אירועים | אולם בוטיק לאירועים פרטיים ועסקיים בחדרה</title>
+    <meta name="description" content="מרלו בוטיק אירועים בחדרה - אולם בוטיק לאירועים פרטיים ועסקיים. חתונות בוטיק, בר/בת מצווה, בריתות וכנסים עם קולינריה מוקפדת וליווי אישי של יורי ואילן.">
+
+    <!-- Google Fonts: Frank Ruhl Libre (Regal Serif) & Heebo (Clean Hebrew Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Frank Ruhl Libre"', 'serif'],
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        merlot: {
+                            DEFAULT: '#3D0C1B',
+                            dark: '#240610',
+                            light: '#5A162B',
+                        },
+                        gold: {
+                            DEFAULT: '#C9A25B',
+                            light: '#E2C686',
+                            dark: '#A8823E',
+                        },
+                        ivory: '#FAF7F2',
+                        charcoal: '#1F1A1C',
+                    },
+                    boxShadow: {
+                        luxury: '0 20px 50px -15px rgba(36, 6, 16, 0.25)',
+                        goldGlow: '0 10px 30px -8px rgba(201, 162, 91, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Luxury Hero Gradient with Subtle Champagne Gold Radial Glow */
+        .merlot-hero-bg {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(201, 162, 91, 0.16) 0%, rgba(36, 6, 16, 0) 50%),
+                radial-gradient(circle at 15% 85%, rgba(90, 22, 43, 0.55) 0%, rgba(31, 26, 28, 0) 55%),
+                linear-gradient(135deg, #240610 0%, #3D0C1B 48%, #1F1A1C 100%);
+        }
+
+        /* Custom Gold Range Slider */
+        input[type="range"].gold-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(201, 162, 91, 0.28);
+            outline: none;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E2C686, #C9A25B);
+            border: 3px solid #240610;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(201, 162, 91, 0.5);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type="range"].gold-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E2C686, #C9A25B);
+            border: 3px solid #240610;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(201, 162, 91, 0.5);
+        }
+
+        /* Subtle Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-gold selection:text-merlot-dark overflow-x-hidden">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-merlot-dark/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Lockup -->
+                <a href="#" class="flex flex-col items-start group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-[0.22em] text-gold-light leading-none group-hover:text-gold transition-colors">
+                        MERLOT
+                    </span>
+                    <span class="text-[11px] sm:text-xs font-medium text-ivory/80 tracking-wider mt-1">
+                        מרלו בוטיק אירועים
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#events" class="text-sm font-medium text-ivory/85 hover:text-gold-light transition-colors">סוגי אירועים</a>
+                    <a href="#experience" class="text-sm font-medium text-ivory/85 hover:text-gold-light transition-colors">החוויה</a>
+                    <a href="#testimonials" class="text-sm font-medium text-ivory/85 hover:text-gold-light transition-colors">ביקורות</a>
+                    <a href="#date-checker" class="text-sm font-medium text-ivory/85 hover:text-gold-light transition-colors">בדיקת תאריך</a>
+                </nav>
+
+                <!-- Call CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:046350750" dir="ltr" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold text-gold-light hover:bg-gold hover:text-merlot-dark font-semibold text-sm transition-all duration-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>04-635-0750</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="תפריט" class="md:hidden p-2.5 rounded-xl text-gold-light hover:bg-white/10 transition-colors">
+                        <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-merlot-dark border-t border-gold/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#events" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory/90 hover:bg-white/10 hover:text-gold-light">סוגי אירועים</a>
+            <a href="#experience" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory/90 hover:bg-white/10 hover:text-gold-light">החוויה</a>
+            <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory/90 hover:bg-white/10 hover:text-gold-light">ביקורות</a>
+            <a href="#date-checker" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-ivory/90 hover:bg-white/10 hover:text-gold-light">בדיקת תאריך</a>
+            <div class="pt-3">
+                <a href="tel:046350750" dir="ltr" class="flex items-center justify-center gap-2 w-full py-3.5 rounded-full border border-gold text-gold-light font-semibold text-base">
+                    <span>04-635-0750</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative merlot-hero-bg text-ivory pt-16 pb-24 sm:pt-24 sm:pb-32 overflow-hidden">
+        <!-- Subtle Architectural / Wine-Inspired Decorative SVG -->
+        <svg class="absolute -left-20 top-12 w-96 h-96 text-gold/10 pointer-events-none select-none" fill="none" stroke="currentColor" stroke-width="0.7" viewBox="0 0 200 200">
+            <rect x="25" y="25" width="150" height="150" rx="75" />
+            <rect x="42" y="42" width="116" height="116" rx="58" stroke-dasharray="3 5" />
+            <path d="M100 10 V190 M10 100 H190" stroke-opacity="0.4" />
+        </svg>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Google Rating Trust Pill -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-gold/35 text-gold-light text-xs sm:text-sm font-medium mb-8">
+                <span class="text-gold text-base leading-none">★</span>
+                <span>4.6 מתוך כ-300 ביקורות בגוגל</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-ivory leading-[1.15] tracking-tight">
+                אירועי בוטיק
+                <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-light via-gold to-gold-light block sm:inline mt-1 sm:mt-0">
+                    שמרגישים אחרת
+                </span>
+            </h1>
+
+            <!-- Gold Accent Divider -->
+            <div class="flex items-center justify-center gap-3 my-7">
+                <span class="h-px w-12 bg-gold/50"></span>
+                <span class="w-2 h-2 rotate-45 bg-gold"></span>
+                <span class="h-px w-12 bg-gold/50"></span>
+            </div>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-xl text-ivory/80 max-w-3xl mx-auto leading-relaxed font-light">
+                אולם בוטיק לאירועים פרטיים ועסקיים בחדרה – קולינריה מוקפדת, עיצוב אלגנטי וליווי אישי מהפגישה הראשונה ועד אחרון האורחים.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#date-checker" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full bg-gradient-to-l from-gold to-gold-light hover:from-gold-dark hover:to-gold text-merlot-dark font-bold text-base shadow-goldGlow transition-all duration-200 hover:-translate-y-0.5">
+                    <span>בדיקת תאריך זמין</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </a>
+                <a href="tel:046350750" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/10 hover:bg-white/15 border border-gold/40 text-ivory font-semibold text-base transition-all duration-200">
+                    <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span>חייגו <span dir="ltr">04-635-0750</span></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. STATS / HIGHLIGHTS STRIP ==================== -->
+    <section class="relative -mt-12 z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-luxury border border-gold/25 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-gold/20">
+            <div class="pt-2 lg:pt-0">
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-merlot">4.6 ★</div>
+                <div class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">דירוג בגוגל</div>
+            </div>
+            <div class="pt-2 lg:pt-0">
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-merlot">כ-300</div>
+                <div class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">ביקורות לקוחות</div>
+            </div>
+            <div class="pt-4 lg:pt-0">
+                <div class="font-serif text-3xl sm:text-4xl font-bold text-merlot" dir="ltr">50–300</div>
+                <div class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">אורחים באירוע בוטיק</div>
+            </div>
+            <div class="pt-4 lg:pt-0">
+                <div class="font-serif text-2xl sm:text-3xl font-bold text-merlot leading-tight">יורי ואילן</div>
+                <div class="text-xs sm:text-sm font-medium text-charcoal/70 mt-1">ליווי אישי וצמוד</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. EVENT TYPES SECTION ==================== -->
+    <section id="events" class="py-20 sm:py-24 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">סוגי האירועים שלנו</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-merlot-dark mt-2">
+                    כל אירוע מקבל את הבמה שלו
+                </h2>
+                <p class="text-charcoal/70 mt-3 text-base">
+                    לחצו על סוג האירוע שלכם לבחירה אוטומטית ובדיקת תאריך פנוי.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <!-- Card 1: Boutique Weddings -->
+                <button type="button" data-event-card="חתונת בוטיק" class="event-card group text-right bg-white rounded-3xl p-7 border border-gold/25 hover:border-gold shadow-sm hover:shadow-luxury transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-merlot text-gold-light flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-merlot-dark transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-merlot-dark mb-2.5">חתונות בוטיק</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed">
+                            חופה אינטימית, עיצוב רומנטי ומנות שף שמרימות את הערב לאירוע בלתי נשכח עם האנשים הקרובים באמת.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-gold-dark group-hover:text-merlot">
+                        <span>בדקו תאריך לחתונה</span>
+                        <span>←</span>
+                    </div>
+                </button>
+
+                <!-- Card 2: Bar / Bat Mitzvah -->
+                <button type="button" data-event-card="בר/בת מצווה" class="event-card group text-right bg-white rounded-3xl p-7 border border-gold/25 hover:border-gold shadow-sm hover:shadow-luxury transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-merlot text-gold-light flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-merlot-dark transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-merlot-dark mb-2.5">בר ובת מצווה</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed">
+                            מערכות תאורה וסאונד מתקדמות, רחבת ריקודים אנרגטית ותפריט מותאם למבוגרים ולילדים כאחד.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-gold-dark group-hover:text-merlot">
+                        <span>בדקו תאריך לבר/בת מצווה</span>
+                        <span>←</span>
+                    </div>
+                </button>
+
+                <!-- Card 3: Brit & Daytime Events -->
+                <button type="button" data-event-card="ברית/ה" class="event-card group text-right bg-white rounded-3xl p-7 border border-gold/25 hover:border-gold shadow-sm hover:shadow-luxury transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-merlot text-gold-light flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-merlot-dark transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-merlot-dark mb-2.5">בריתות ואירועי צהריים</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed">
+                            אווירה חמה ומוארת, הגשה מהירה ומוקפדת וארגון קליל שמאפשר להורים הטריים ליהנות בראש שקט.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-gold-dark group-hover:text-merlot">
+                        <span>בדקו תאריך לברית/ה</span>
+                        <span>←</span>
+                    </div>
+                </button>
+
+                <!-- Card 4: Corporate & Conferences -->
+                <button type="button" data-event-card="אירוע עסקי" class="event-card group text-right bg-white rounded-3xl p-7 border border-gold/25 hover:border-gold shadow-sm hover:shadow-luxury transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-merlot text-gold-light flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-merlot-dark transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-merlot-dark mb-2.5">כנסים ואירועים עסקיים</h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed">
+                            אירועי חברה, השקות, ערבי הוקרה וכנסים מקצועיים עם ציוד הקרנה, אירוח מוקפד ושירות ללא רבב.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-gold-dark group-hover:text-merlot">
+                        <span>בדקו תאריך לאירוע עסקי</span>
+                        <span>←</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. THE MERLOT EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 bg-white border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">החוויה שלנו</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-merlot-dark mt-2">למה מרלו?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+                <!-- Feature 1 -->
+                <div class="text-center p-6 rounded-3xl bg-ivory/70 border border-gold/15">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-merlot/10 text-gold-dark flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-merlot-dark mb-2">קולינריה ושף</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        מנות טריות המוכנות במקום מחומרי גלם מובחרים, בשפע ובאסתטיקה שהאורחים מדברים עליה גם אחרי האירוע.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center p-6 rounded-3xl bg-ivory/70 border border-gold/15">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-merlot/10 text-gold-dark flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-merlot-dark mb-2">יחס אישי צמוד (יורי ואילן)</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        זמינות מלאה, שקיפות והקשבה אמיתית לפרטים הקטנים — מהתכנון הראשוני ועד לניהול האירוע בשטח.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center p-6 rounded-3xl bg-ivory/70 border border-gold/15">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-merlot/10 text-gold-dark flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-merlot-dark mb-2">עיצוב ותאורה מתקדמת</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        חלל בוטיק מעוצב בקו נקי ויוקרתי עם תאורה חכמה ומערכת הגברה איכותית המותאמת לאופי האירוע.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="text-center p-6 rounded-3xl bg-ivory/70 border border-gold/15">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-merlot/10 text-gold-dark flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-merlot-dark mb-2">מיקום נגיש בחדרה</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        גישה נוחה מכל אזור השרון והצפון עם חניה זמינה וקרובה לנוחות מירבית של כל האורחים.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE EVENT DATE & INQUIRY BUILDER ==================== -->
+    <section id="date-checker" class="py-20 sm:py-24 merlot-hero-bg text-ivory">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">בדיקת זמינות מהירה</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mt-2">
+                    בדיקת זמינות תאריך ותכנון ראשוני
+                </h2>
+                <p class="text-ivory/75 mt-3 text-base">
+                    בחרו את פרטי האירוע וקבלו סיכום מוכן לשליחה מיידית לצוות מרלו לבדיקת זמינות ותיאום פגישה.
+                </p>
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-md border border-gold/30 rounded-3xl shadow-luxury overflow-hidden reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Controls Side (7 cols) -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+                        <!-- Event Type Selector -->
+                        <div>
+                            <label class="block text-sm font-bold text-gold-light mb-3">1. סוג האירוע</label>
+                            <div class="flex flex-wrap gap-2.5" id="event-type-buttons">
+                                <button type="button" data-type="חתונת בוטיק" class="type-btn active-type px-4 py-2.5 rounded-full text-sm font-bold bg-gold text-merlot-dark border border-gold transition-all">חתונת בוטיק</button>
+                                <button type="button" data-type="בר/בת מצווה" class="type-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white/5 text-ivory border border-gold/30 hover:border-gold transition-all">בר/בת מצווה</button>
+                                <button type="button" data-type="ברית/ה" class="type-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white/5 text-ivory border border-gold/30 hover:border-gold transition-all">ברית/ה</button>
+                                <button type="button" data-type="אירוע עסקי" class="type-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white/5 text-ivory border border-gold/30 hover:border-gold transition-all">אירוע עסקי</button>
+                                <button type="button" data-type="אירוע פרטי" class="type-btn px-4 py-2.5 rounded-full text-sm font-medium bg-white/5 text-ivory border border-gold/30 hover:border-gold transition-all">אירוע פרטי</button>
+                            </div>
+                        </div>
+
+                        <!-- Guest Count Slider -->
+                        <div>
+                            <div class="flex items-end justify-between mb-3">
+                                <label for="guest-slider" class="text-sm font-bold text-gold-light">2. כמות אורחים משוערת</label>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="guest-count-display" class="font-serif text-4xl font-bold text-gold-light leading-none">150</span>
+                                    <span class="text-xs text-ivory/70">אורחים</span>
+                                </div>
+                            </div>
+                            <input type="range" id="guest-slider" min="50" max="300" step="10" value="150" class="gold-slider w-full">
+                            <div class="flex justify-between text-xs text-ivory/50 mt-2" dir="ltr">
+                                <span>50</span>
+                                <span>150</span>
+                                <span>300</span>
+                            </div>
+                        </div>
+
+                        <!-- Time of Day Toggle & Date Picker -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-gold-light mb-2.5">3. מועד ביום</label>
+                                <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-merlot-dark/70 border border-gold/25">
+                                    <button type="button" data-tod="אירוע ערב" class="tod-btn py-2.5 rounded-xl text-sm font-bold bg-gold text-merlot-dark transition-all">אירוע ערב</button>
+                                    <button type="button" data-tod="אירוע צהריים" class="tod-btn py-2.5 rounded-xl text-sm font-medium text-ivory/80 hover:text-ivory transition-all">אירוע צהריים</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="event-date" class="block text-sm font-bold text-gold-light mb-2.5">4. תאריך משוער</label>
+                                <input type="date" id="event-date" class="w-full px-4 py-2.5 rounded-2xl bg-merlot-dark/70 border border-gold/30 text-ivory text-sm focus:border-gold outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Name & Phone -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="full-name" class="block text-xs font-bold text-gold-light mb-1.5">שם מלא</label>
+                                <input type="text" id="full-name" placeholder="השם שלכם" class="w-full px-4 py-3 rounded-2xl bg-merlot-dark/70 border border-gold/30 text-ivory placeholder-ivory/40 text-sm focus:border-gold outline-none">
+                            </div>
+                            <div>
+                                <label for="phone-num" class="block text-xs font-bold text-gold-light mb-1.5">טלפון לחזרה</label>
+                                <input type="tel" id="phone-num" dir="ltr" placeholder="050-0000000" class="w-full text-right px-4 py-3 rounded-2xl bg-merlot-dark/70 border border-gold/30 text-ivory placeholder-ivory/40 text-sm focus:border-gold outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview & Actions Side (5 cols) -->
+                    <div class="lg:col-span-5 bg-merlot-dark/85 border-t lg:border-t-0 lg:border-r border-gold/25 p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-light">סיכום הבקשה</span>
+                                <span class="text-xs text-ivory/60">מתעדכן בזמן אמת</span>
+                            </div>
+
+                            <div id="inquiry-preview" class="bg-white/5 border border-gold/25 rounded-2xl p-5 text-sm leading-relaxed text-ivory/95 whitespace-pre-line"></div>
+                        </div>
+
+                        <div class="mt-8 space-y-3">
+                            <!-- WhatsApp CTA -->
+                            <a id="wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-full bg-gradient-to-l from-gold to-gold-light hover:from-gold-dark hover:to-gold text-merlot-dark font-bold text-sm sm:text-base shadow-goldGlow transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.461 3.49 1.337 5.012L2 22l5.091-1.335a9.97 9.97 0 004.94 1.302h.004c5.535 0 10.031-4.496 10.031-10.031S17.568 2 12.031 2zm5.854 14.23c-.246.693-1.43 1.326-1.99 1.41-.513.077-1.178.11-1.903-.121-.443-.14-1.012-.33-1.74-.644-3.058-1.321-5.055-4.42-5.207-4.623-.152-.203-1.242-1.653-1.242-3.153 0-1.5.786-2.238 1.066-2.543.28-.305.61-.381.813-.381.203 0 .406.002.584.011.187.009.439-.071.686.524.254.61.864 2.11.94 2.262.076.152.127.33.025.533-.102.203-.152.33-.305.508-.152.178-.321.397-.457.533-.152.152-.311.318-.133.623.178.305.79 1.303 1.696 2.11 1.165 1.038 2.147 1.36 2.452 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.28.102 1.778.838 2.083.991.305.152.508.229.584.356.076.127.076.736-.17 1.43z"/>
+                                </svg>
+                                <span>בדיקת זמינות ושליחה בוואטסאפ</span>
+                            </a>
+
+                            <!-- Copy & Direct Call Row -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button id="copy-btn" type="button" class="py-3 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-gold/30 text-ivory text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                                    <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    <span id="copy-btn-text">העתקת פרטי הבקשה</span>
+                                </button>
+                                <a href="tel:046350750" class="py-3 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-gold/30 text-gold-light text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5">
+                                    <span>חיוג ישיר</span>
+                                    <span dir="ltr">04-635-0750</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. TESTIMONIALS SECTION ==================== -->
+    <section id="testimonials" class="py-20 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">ביקורות אמיתיות</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-merlot-dark mt-2">
+                    מה מספרים בעלי השמחה
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-gold/20 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-4" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-charcoal/85 text-sm leading-relaxed">
+                            "חגגנו במרלו חתונת בוטיק של 160 איש והיה פשוט מושלם. יורי ואילן ליוו אותנו בסבלנות וברוגע מדהים, דאגו לכל פרט קטן והאורחים לא הפסיקו להחמיא על האוכל הטרי והאווירה היוקרתית."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-merlot text-gold-light font-serif font-bold flex items-center justify-center">ד</div>
+                        <div>
+                            <div class="font-bold text-merlot-dark text-sm">דניאל ונועה</div>
+                            <div class="text-xs text-charcoal/60">חתונת בוטיק</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-gold/20 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-4" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-charcoal/85 text-sm leading-relaxed">
+                            "עשינו בר מצווה לבן שלנו ויצאנו מאוהבים במקום. האולם מעוצב בטוב טעם, התאורה והסאונד ברמה גבוהה מאוד, והשירות של המלצרים וההנהלה היה אדיב ומתוקתק לאורך כל הערב."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-merlot text-gold-light font-serif font-bold flex items-center justify-center">מ</div>
+                        <div>
+                            <div class="font-bold text-merlot-dark text-sm">משפחת כהן</div>
+                            <div class="text-xs text-charcoal/60">אירוע בר מצווה</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-gold/20 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-4" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-charcoal/85 text-sm leading-relaxed">
+                            "הפקנו במרלו אירוע חברה ל-120 עובדים. מהרגע הראשון הרגשנו שיש על מי לסמוך — אוכל שף עשיר, סידור ישיבה מדויק וגישה נוחה מאוד בחדרה. אין ספק שנחזור לאירוע הבא."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-merlot text-gold-light font-serif font-bold flex items-center justify-center">ר</div>
+                        <div>
+                            <div class="font-bold text-merlot-dark text-sm">רועי לוי</div>
+                            <div class="text-xs text-charcoal/60">אירוע עסקי</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT & LOCATION + FOOTER ==================== -->
+    <section class="py-16 bg-white border-t border-gold/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="bg-ivory rounded-3xl border border-gold/25 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="space-y-3 text-center md:text-right">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">מיקום ויצירת קשר</span>
+                    <h2 class="font-serif text-3xl font-bold text-merlot-dark">מרלו בוטיק אירועים – חדרה</h2>
+                    <p class="text-sm text-charcoal/75">
+                        נשמח לארח אתכם לפגישת היכרות והתרשמות מהאולם בתיאום מראש.
+                    </p>
+                    <div class="pt-2">
+                        <a href="tel:046350750" dir="ltr" class="inline-flex items-center gap-2 text-lg font-bold text-merlot hover:text-gold-dark transition-colors">
+                            <span>04-635-0750</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    <a href="https://www.google.com/maps/search/?api=1&query=%D7%9E%D7%A8%D7%9C%D7%95+%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D+%D7%97%D7%93%D7%A8%D7%94" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-merlot hover:bg-merlot-light text-ivory text-sm font-semibold text-center transition-colors">
+                        ניווט ב-Google Maps
+                    </a>
+                    <a href="https://waze.com/ul?q=%D7%9E%D7%A8%D7%9C%D7%95+%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D+%D7%97%D7%93%D7%A8%D7%94&navigate=yes" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-white hover:bg-gold/15 border border-gold text-merlot-dark text-sm font-semibold text-center transition-colors">
+                        ניווט ב-Waze
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-merlot-dark text-ivory/70 py-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="font-serif tracking-[0.18em] text-gold-light font-bold text-base">MERLOT</div>
+            <div>© 2026 מרלו בוטיק אירועים, חדרה. כל הזכויות שמורות.</div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                openIcon.classList.toggle('hidden', isHidden);
+                closeIcon.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 2. Inquiry Builder State
+            const state = {
+                eventType: 'חתונת בוטיק',
+                guests: 150,
+                timeOfDay: 'אירוע ערב',
+                date: '',
+                name: '',
+                phone: ''
+            };
+
+            const typeButtons = document.querySelectorAll('.type-btn');
+            const eventCards = document.querySelectorAll('.event-card');
+            const todButtons = document.querySelectorAll('.tod-btn');
+            const guestSlider = document.getElementById('guest-slider');
+            const guestDisplay = document.getElementById('guest-count-display');
+            const dateInput = document.getElementById('event-date');
+            const nameInput = document.getElementById('full-name');
+            const phoneInput = document.getElementById('phone-num');
+            const previewBox = document.getElementById('inquiry-preview');
+            const waBtn = document.getElementById('wa-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const copyBtnText = document.getElementById('copy-btn-text');
+            const dateCheckerSection = document.getElementById('date-checker');
+
+            function formatHebrewDate(isoDate) {
+                if (!isoDate) return 'טרם נבחר (גמיש)';
+                const parts = isoDate.split('-');
+                return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
+            }
+
+            function buildSummaryText() {
+                let text = `היי צוות מרלו בוטיק אירועים,\nאשמח לבדוק זמינות תאריך ולקבל פרטים נוספים:\n`;
+                text += `• סוג אירוע: ${state.eventType}\n`;
+                text += `• כמות אורחים משוערת: כ-${state.guests} אורחים\n`;
+                text += `• מועד: ${state.timeOfDay}\n`;
+                text += `• תאריך משוער: ${formatHebrewDate(state.date)}`;
+                if (state.name) text += `\n• שם מלא: ${state.name}`;
+                if (state.phone) text += `\n• טלפון: ${state.phone}`;
+                return text;
+            }
+
+            function updateUI() {
+                const summary = buildSummaryText();
+                previewBox.textContent = summary;
+                // Opens WhatsApp share with pre-filled text ready to send to Merlot's team
+                waBtn.href = `https://wa.me/97246350750?text=${encodeURIComponent(summary)}`;
+            }
+
+            function selectEventType(selectedType) {
+                state.eventType = selectedType;
+                typeButtons.forEach(btn => {
+                    const isMatch = btn.dataset.type === selectedType;
+                    btn.classList.toggle('bg-gold', isMatch);
+                    btn.classList.toggle('text-merlot-dark', isMatch);
+                    btn.classList.toggle('font-bold', isMatch);
+                    btn.classList.toggle('border-gold', isMatch);
+                    btn.classList.toggle('bg-white/5', !isMatch);
+                    btn.classList.toggle('text-ivory', !isMatch);
+                    btn.classList.toggle('font-medium', !isMatch);
+                    btn.classList.toggle('border-gold/30', !isMatch);
+                });
+                updateUI();
+            }
+
+            // Type buttons in builder
+            typeButtons.forEach(btn => {
+                btn.addEventListener('click', () => selectEventType(btn.dataset.type));
+            });
+
+            // Interactive Event Cards -> Highlight, sync type, scroll to Date Checker
+            eventCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    eventCards.forEach(c => c.classList.remove('ring-2', 'ring-gold', 'border-gold'));
+                    card.classList.add('ring-2', 'ring-gold', 'border-gold');
+                    selectEventType(card.dataset.eventCard);
+                    dateCheckerSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Guest count slider
+            guestSlider.addEventListener('input', (e) => {
+                state.guests = e.target.value;
+                guestDisplay.textContent = state.guests;
+                updateUI();
+            });
+
+            // Time of day toggle
+            todButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.timeOfDay = btn.dataset.tod;
+                    todButtons.forEach(b => {
+                        const isMatch = b.dataset.tod === state.timeOfDay;
+                        b.classList.toggle('bg-gold', isMatch);
+                        b.classList.toggle('text-merlot-dark', isMatch);
+                        b.classList.toggle('font-bold', isMatch);
+                        b.classList.toggle('text-ivory/80', !isMatch);
+                        b.classList.toggle('font-medium', !isMatch);
+                    });
+                    updateUI();
+                });
+            });
+
+            // Inputs
+            dateInput.addEventListener('change', (e) => { state.date = e.target.value; updateUI(); });
+            nameInput.addEventListener('input', (e) => { state.name = e.target.value.trim(); updateUI(); });
+            phoneInput.addEventListener('input', (e) => { state.phone = e.target.value.trim(); updateUI(); });
+
+            // Copy to Clipboard (using execCommand for iFrame compatibility)
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = buildSummaryText();
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtnText.textContent = 'הועתק!';
+                    copyBtn.classList.add('border-gold', 'text-gold-light');
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'העתקת פרטי הבקשה';
+                        copyBtn.classList.remove('border-gold', 'text-gold-light');
+                    }, 2200);
+                } catch (err) {
+                    copyBtnText.textContent = 'שגיאה בהעתקה';
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            // Initialize preview
+            updateUI();
+
+            // 3. Scroll Reveal Observer
+            const revealEls = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealEls.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
